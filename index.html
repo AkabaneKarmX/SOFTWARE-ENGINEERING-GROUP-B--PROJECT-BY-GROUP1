@@ -1,0 +1,183 @@
+<!-- Cos 107 Group Project -->
+<!-- 
+I've added comments on how things work and where they are if you're confused, If you're still having trouble understanding
+copy and paste that section on the group and i'll try to explain as best as i can
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMaster V2</title>
+    <link rel="stylesheet" href="Styles/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="toast-container"></div>
+
+    <!-- This is the navigation bar -->
+    <!--? This sections can only be seen till after you've been logged in. NOTE:{class names with 'hidden' uses display: hidden and a special conditional statement to display the hidden content}-->
+    <nav id="main-nav" class="hidden">
+        <div class="nav-logo">EduMaster</div>
+        <div class="nav-links">
+            <button onclick="router('home')" class="nav-btn active"><i class="fas fa-home"></i> Home</button>
+            <button onclick="router('performance')" class="nav-btn"><i class="fas fa-chart-line"></i> Performance</button>
+            <button onclick="router('profile')" class="nav-btn"><i class="fas fa-user"></i> Profile</button>
+            <button onclick="auth.logout()" class="nav-btn logout"><i class="fas fa-sign-out-alt"></i> Logout</button>
+        </div>
+    </nav>
+
+    <main id="app-container">
+
+        <!-- This is the login section of the code -->
+        <section id="view-login" class="active-view glass-panel">
+            <div class="auth-box">
+                <h1>Welcome Back</h1>
+                <p>Login to continue your journey.</p>
+                <form id="login-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="login-username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Login</button>
+                </form>
+                <p class="switch-auth">New here? <a href="#" onclick="router('signup')">Create an Account</a></p>
+            </div>
+        </section>
+
+        <!-- This is the account creation section of the code -->
+        <section id="view-signup" class="hidden glass-panel">
+            <div class="auth-box">
+                <h1>Join EduMaster</h1>
+                <p>Create a profile to track your progress.</p>
+                <form id="signup-form">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="reg-username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="reg-gmail" placeholder="Gmail Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="reg-password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Sign Up</button>
+                </form>
+                <p class="switch-auth">Already have an account? <a href="#" onclick="router('login')">Login</a></p>
+            </div>
+        </section>
+
+        <section id="view-home" class="hidden">
+            <div class="glass-panel center-content">
+                <h2>Start New Session</h2>
+                <div class="config-grid">
+                    <div class="input-group">
+                        <label>Subject</label>
+                        <select id="quiz-subject">
+                            </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Difficulty</label>
+                        <select id="quiz-difficulty">
+                            <option value="Mixed">Mixed Difficulty</option>
+                            <option value="Easy">Easy</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Hard">Hard</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Timer (Minutes)</label>
+                        <input type="number" id="quiz-timer-min" value="5" min="1" max="60">
+                    </div>
+                    <button id="start-quiz-btn" class="btn-accent full-width glow">Start Quiz <i class="fas fa-play"></i></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-performance" class="hidden">
+            <div class="glass-panel wide-panel">
+                <h2>Your Performance</h2>
+                <div class="stats-grid">
+                    <div class="stat-card green">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Correct</h3>
+                        <span id="stat-correct">0</span>
+                    </div>
+                    <div class="stat-card red">
+                        <i class="fas fa-times-circle"></i>
+                        <h3>Wrong</h3>
+                        <span id="stat-wrong">0</span>
+                    </div>
+                    <div class="stat-card blue">
+                        <i class="fas fa-stopwatch"></i>
+                        <h3>Best Time</h3>
+                        <span id="stat-best-time">--:--</span>
+                    </div>
+                    <div class="stat-card purple">
+                        <i class="fas fa-hourglass-half"></i>
+                        <h3>Longest on Q</h3>
+                        <span id="stat-longest-q">0s</span>
+                    </div>
+                </div>
+                <div class="most-visited-box">
+                    <h4>Most Visited Subject: <span id="stat-most-visited" class="highlight">None</span></h4>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-profile" class="hidden">
+            <div class="glass-panel center-content">
+                <div class="profile-header">
+                    <div class="avatar-wrapper">
+                        <img id="profile-pic-display" src="https://via.placeholder.com/150" alt="Profile">
+                        <label for="profile-upload" class="edit-avatar"><i class="fas fa-camera"></i></label>
+                        <input type="file" id="profile-upload" accept="image/*" hidden>
+                    </div>
+                    <h2 id="profile-username">User</h2>
+                    <button class="btn-text" onclick="auth.removeProfilePic()">Remove Photo</button>
+                </div>
+                
+                <div class="profile-links">
+                    <button onclick="router('performance')" class="list-btn">View Detailed Statistics <i class="fas fa-chevron-right"></i></button>
+                    <div class="info-box">
+                        <p><strong>Upcoming Updates:</strong> Slick New Interface and fixes to questions </p>
+                        <p><strong>Version:</strong> v1.2.26 </p>
+                    </div>
+                    <button id="delete-acc-btn" class="btn-danger full-width">Permanently Delete Account</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-quiz" class="hidden">
+            <div class="glass-panel wide-panel">
+                <div class="quiz-top-bar">
+                    <div class="timer-box"><i class="fas fa-clock"></i> <span id="time-display">00:00</span></div>
+                    <div class="progress-box">Q: <span id="q-current">1</span>/50</div>
+                </div>
+                
+                <div class="question-area">
+                    <h3 id="question-text">Loading...</h3>
+                    <div id="options-container" class="options-list"></div>
+                </div>
+
+                <div class="quiz-actions">
+                    <button id="next-btn" class="btn-primary">Next <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="Scripts/questions.js"></script>
+    <script src="Scripts/app.js"></script>
+</body>
+</html>
